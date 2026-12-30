@@ -14,6 +14,29 @@ alter table public.user_feedback          enable row level security;
 -- ─── Helper: authenticated user ID ──────────────────────────────────────────
 -- (auth.uid() is the standard Supabase helper — no need to define our own)
 
+-- ─── Drop existing policies (idempotent re-run safety) ───────────────────────
+drop policy if exists "profiles: users can read their own profile"      on public.profiles;
+drop policy if exists "profiles: users can update their own profile"     on public.profiles;
+drop policy if exists "goals: users can read their own goals"            on public.goals;
+drop policy if exists "goals: users can insert their own goals"          on public.goals;
+drop policy if exists "goals: users can update their own goals"          on public.goals;
+drop policy if exists "goals: users can delete their own goals"          on public.goals;
+drop policy if exists "habits: users can read their own habits"          on public.habits;
+drop policy if exists "habits: users can insert their own habits"        on public.habits;
+drop policy if exists "habits: users can update their own habits"        on public.habits;
+drop policy if exists "habits: users can delete their own habits"        on public.habits;
+drop policy if exists "schedule_versions: users can read their own versions"   on public.habit_schedule_versions;
+drop policy if exists "schedule_versions: users can insert their own versions" on public.habit_schedule_versions;
+drop policy if exists "schedule_versions: users can update their own versions" on public.habit_schedule_versions;
+drop policy if exists "schedule_versions: users can delete their own versions" on public.habit_schedule_versions;
+drop policy if exists "habit_logs: users can read their own logs"        on public.habit_logs;
+drop policy if exists "habit_logs: users can insert their own logs"      on public.habit_logs;
+drop policy if exists "habit_logs: users can update their own logs"      on public.habit_logs;
+drop policy if exists "habit_logs: users can delete their own logs"      on public.habit_logs;
+drop policy if exists "ai_limits: users can read their own limit"        on public.ai_usage_limits;
+drop policy if exists "feedback: authenticated users can insert"         on public.user_feedback;
+drop policy if exists "feedback: users can read their own submissions"   on public.user_feedback;
+
 -- ─── profiles ────────────────────────────────────────────────────────────────
 create policy "profiles: users can read their own profile"
   on public.profiles for select
