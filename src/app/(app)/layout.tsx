@@ -8,6 +8,7 @@ import { getAuthUser } from "@/lib/supabase/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
+import { InstallBanner } from "@/components/pwa/install-banner";
 
 export default async function AppLayout({
   children,
@@ -41,6 +42,9 @@ export default async function AppLayout({
 
       {/* Mobile bottom navigation */}
       <BottomNav />
+
+      {/* PWA install prompt banner */}
+      <InstallBanner />
     </div>
   );
 }
