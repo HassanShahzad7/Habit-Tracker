@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ─────────────────────────────────────────────────────────────
+   Calm Productivity Design System — Habit Tracker
+   Colors: oklch approximations of the specified hex palette
+   ───────────────────────────────────────────────────────────── */
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── Tailwind theme token aliases (must use CSS variables) ── */
+@theme inline {
+  /* Core token aliases for shadcn components */
+  --color-background:          var(--background);
+  --color-foreground:          var(--foreground);
+  --color-card:                var(--card);
+  --color-card-foreground:     var(--card-foreground);
+  --color-popover:             var(--popover);
+  --color-popover-foreground:  var(--popover-foreground);
+  --color-primary:             var(--primary);
+  --color-primary-foreground:  var(--primary-foreground);
+  --color-secondary:           var(--secondary);
+  --color-secondary-foreground:var(--secondary-foreground);
+  --color-muted:               var(--muted);
+  --color-muted-foreground:    var(--muted-foreground);
+  --color-accent:              var(--accent);
+  --color-accent-foreground:   var(--accent-foreground);
+  --color-destructive:         var(--destructive);
+  --color-border:              var(--border);
+  --color-input:               var(--input);
+  --color-ring:                var(--ring);
+
+  /* Custom semantic tokens */
+  --color-primary-hover:       var(--primary-hover);
+  --color-primary-light:       var(--primary-light);
+  --color-surface-secondary:   var(--surface-secondary);
+  --color-success:             var(--success);
+  --color-success-foreground:  var(--success-foreground);
+  --color-warning:             var(--warning);
+  --color-warning-foreground:  var(--warning-foreground);
+  --color-error:               var(--error);
+  --color-error-foreground:    var(--error-foreground);
+  --color-info:                var(--info);
+  --color-info-foreground:     var(--info-foreground);
+
+  /* Sidebar */
+  --color-sidebar:                     var(--sidebar);
+  --color-sidebar-foreground:          var(--sidebar-foreground);
+  --color-sidebar-primary:             var(--sidebar-primary);
+  --color-sidebar-primary-foreground:  var(--sidebar-primary-foreground);
+  --color-sidebar-accent:              var(--sidebar-accent);
+  --color-sidebar-accent-foreground:   var(--sidebar-accent-foreground);
+  --color-sidebar-border:              var(--sidebar-border);
+  --color-sidebar-ring:                var(--sidebar-ring);
+
+  /* Charts — forest-green scale */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Radius scale — from spec */
+  --radius-sm:   0.5rem;   /* 8px  — tags, badges */
+  --radius-md:   0.75rem;  /* 12px — buttons, inputs */
+  --radius-lg:   1rem;     /* 16px — habit cards */
+  --radius-xl:   1.25rem;  /* 20px — dashboard cards */
+  --radius-2xl:  1.5rem;   /* 24px — modals, bottom sheets */
+  --radius-full: 9999px;   /* category tags */
+  --radius:      0.75rem;  /* shadcn base → 12px */
+
+  /* Typography */
+  --font-sans:    var(--font-geist-sans);
+  --font-mono:    var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+}
+
+/* ── Light mode — Calm Productivity palette ── */
+:root {
+  /* Core backgrounds */
+  --background:          oklch(0.976 0.005 90);   /* #F7F7F2 — warm ivory */
+  --foreground:          oklch(0.168 0.021 147);   /* #202923 — near-black green */
+  --card:                oklch(1 0 0);             /* #FFFFFF */
+  --card-foreground:     oklch(0.168 0.021 147);
+  --popover:             oklch(1 0 0);
+  --popover-foreground:  oklch(0.168 0.021 147);
+
+  /* Primary — forest green */
+  --primary:             oklch(0.371 0.095 157);   /* #245C46 */
+  --primary-foreground:  oklch(1 0 0);
+  --primary-hover:       oklch(0.298 0.079 157);   /* #1C4937 */
+  --primary-light:       oklch(0.939 0.023 147);   /* #E3EEE5 */
+
+  /* Secondary / muted */
+  --secondary:           oklch(0.955 0.013 140);   /* #EFF2ED */
+  --secondary-foreground:oklch(0.168 0.021 147);
+  --muted:               oklch(0.955 0.013 140);
+  --muted-foreground:    oklch(0.502 0.018 147);   /* #6D786F */
+  --accent:              oklch(0.939 0.023 147);   /* #E3EEE5 */
+  --accent-foreground:   oklch(0.371 0.095 157);
+
+  /* Surface */
+  --surface-secondary:   oklch(0.955 0.013 140);   /* #EFF2ED */
+
+  /* Semantic states */
+  --success:             oklch(0.555 0.098 152);   /* #438A64 */
+  --success-foreground:  oklch(1 0 0);
+  --warning:             oklch(0.683 0.113 68);    /* #D49B48 */
+  --warning-foreground:  oklch(0.168 0.021 147);
+  --error:               oklch(0.566 0.111 15);    /* #C76D6D */
+  --error-foreground:    oklch(1 0 0);
+  --info:                oklch(0.598 0.09 250);    /* #738DC5 */
+  --info-foreground:     oklch(1 0 0);
+
+  /* Destructive (shadcn alias) */
+  --destructive:         oklch(0.566 0.111 15);    /* #C76D6D */
+
+  /* Border / input */
+  --border:              oklch(0.908 0.016 140);   /* #E1E6DE */
+  --input:               oklch(0.908 0.016 140);
+  --ring:                oklch(0.371 0.095 157);   /* primary */
+
+  /* Charts — forest-green progression */
+  --chart-1:  oklch(0.371 0.095 157);  /* dark forest */
+  --chart-2:  oklch(0.555 0.098 152);  /* success green */
+  --chart-3:  oklch(0.683 0.113 68);   /* amber */
+  --chart-4:  oklch(0.598 0.09 250);   /* blue-info */
+  --chart-5:  oklch(0.502 0.018 147);  /* muted grey-green */
+
+  /* Sidebar */
+  --sidebar:                    oklch(1 0 0);
+  --sidebar-foreground:         oklch(0.168 0.021 147);
+  --sidebar-primary:            oklch(0.371 0.095 157);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent:             oklch(0.939 0.023 147);
+  --sidebar-accent-foreground:  oklch(0.371 0.095 157);
+  --sidebar-border:             oklch(0.908 0.016 140);
+  --sidebar-ring:               oklch(0.371 0.095 157);
+}
+
+/* ── Dark mode ── */
+.dark {
+  --background:          oklch(0.11 0.016 147);    /* #121814 */
+  --foreground:          oklch(0.962 0.012 136);   /* #F1F4EF */
+  --card:                oklch(0.153 0.019 147);   /* #1C241F */
+  --card-foreground:     oklch(0.962 0.012 136);
+  --popover:             oklch(0.153 0.019 147);
+  --popover-foreground:  oklch(0.962 0.012 136);
+
+  /* Primary — sage/mint in dark mode */
+  --primary:             oklch(0.805 0.054 147);   /* #A9CCAF */
+  --primary-foreground:  oklch(0.133 0.022 147);   /* #162019 */
+  --primary-hover:       oklch(0.86 0.047 147);
+  --primary-light:       oklch(0.195 0.021 147);   /* #252F28 */
+
+  /* Secondary / muted */
+  --secondary:           oklch(0.195 0.021 147);   /* #252F28 */
+  --secondary-foreground:oklch(0.962 0.012 136);
+  --muted:               oklch(0.195 0.021 147);
+  --muted-foreground:    oklch(0.699 0.018 147);   /* #A2AFA5 */
+  --accent:              oklch(0.195 0.021 147);
+  --accent-foreground:   oklch(0.805 0.054 147);
+
+  --surface-secondary:   oklch(0.195 0.021 147);   /* #252F28 */
+
+  /* Semantic states — lighter versions for dark backgrounds */
+  --success:             oklch(0.724 0.077 152);   /* #76B88D */
+  --success-foreground:  oklch(0.133 0.022 147);
+  --warning:             oklch(0.737 0.1 68);      /* #DAB475 */
+  --warning-foreground:  oklch(0.133 0.022 147);
+  --error:               oklch(0.694 0.1 15);      /* #DF9292 */
+  --error-foreground:    oklch(0.133 0.022 147);
+  --info:                oklch(0.707 0.082 258);   /* #93ACDF */
+  --info-foreground:     oklch(0.133 0.022 147);
+
+  --destructive:         oklch(0.694 0.1 15);
+
+  /* Border / input */
+  --border:              oklch(0.267 0.027 147);   /* #344138 */
+  --input:               oklch(0.267 0.027 147);
+  --ring:                oklch(0.805 0.054 147);
+
+  /* Charts */
+  --chart-1: oklch(0.805 0.054 147);
+  --chart-2: oklch(0.724 0.077 152);
+  --chart-3: oklch(0.737 0.1 68);
+  --chart-4: oklch(0.707 0.082 258);
+  --chart-5: oklch(0.699 0.018 147);
+
+  /* Sidebar */
+  --sidebar:                    oklch(0.153 0.019 147);
+  --sidebar-foreground:         oklch(0.962 0.012 136);
+  --sidebar-primary:            oklch(0.805 0.054 147);
+  --sidebar-primary-foreground: oklch(0.133 0.022 147);
+  --sidebar-accent:             oklch(0.195 0.021 147);
+  --sidebar-accent-foreground:  oklch(0.805 0.054 147);
+  --sidebar-border:             oklch(0.267 0.027 147);
+  --sidebar-ring:               oklch(0.805 0.054 147);
+}
+
+/* ── Category palette — used for habit icons ── */
+:root {
+  --category-health:      oklch(0.72 0.1 15);     /* muted coral */
+  --category-career:      oklch(0.65 0.09 152);   /* sage green */
+  --category-education:   oklch(0.65 0.09 240);   /* soft blue */
+  --category-spirituality:oklch(0.72 0.07 290);   /* soft lavender */
+  --category-productivity:oklch(0.75 0.11 68);    /* muted amber */
+  --category-development: oklch(0.65 0.09 185);   /* soft teal */
+  --category-relationships:oklch(0.72 0.08 0);    /* dusty pink */
+  --category-finance:     oklch(0.6 0.09 118);    /* olive green */
+  --category-custom:      oklch(0.65 0.05 147);   /* neutral green */
+}
+
+/* ── Base layer ── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Respect safe areas on iOS */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  /* Tabular numbers for stats and counters */
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* Smooth theme transitions */
+  *, *::before, *::after {
+    @apply transition-colors duration-150;
+  }
+  /* But skip transitions on page load */
+  .no-transition, .no-transition * {
+    transition: none !important;
+  }
+
+  /* Reduced-motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ── Utility classes ── */
+@layer utilities {
+  /* Safe-area padding for bottom nav */
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+
+  /* Smooth scrolling */
+  .scroll-smooth { scroll-behavior: smooth; }
+}
