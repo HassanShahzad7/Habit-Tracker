@@ -32,10 +32,6 @@ const primaryBtnClass =
   "bg-primary text-primary-foreground hover:opacity-90 rounded-xl h-11 w-full font-medium " +
   "inline-flex items-center justify-center transition-opacity disabled:opacity-70 disabled:cursor-not-allowed";
 
-const secondaryBtnClass =
-  "border border-border bg-background hover:bg-muted rounded-xl h-11 w-full font-medium " +
-  "inline-flex items-center justify-center transition-colors";
-
 // ─── Step 1: Choose categories ────────────────────────────────────────────────
 
 function StepCategories({
@@ -168,12 +164,10 @@ function StepGoal({
 // ─── Step 3: All set ─────────────────────────────────────────────────────────
 
 function StepAllSet({
-  onAiSuggestions,
   onManual,
   onSkip,
   isPending,
 }: {
-  onAiSuggestions: () => void;
   onManual: () => void;
   onSkip: () => void;
   isPending: boolean;
@@ -195,23 +189,15 @@ function StepAllSet({
       <div className="flex flex-col gap-3">
         <button
           type="button"
-          onClick={onAiSuggestions}
+          onClick={onManual}
           disabled={isPending}
           className={primaryBtnClass}
         >
           {isPending ? (
             <Loader2 className="animate-spin size-4" aria-hidden="true" />
           ) : (
-            "Start with AI suggestions"
+            "Create my first habit"
           )}
-        </button>
-        <button
-          type="button"
-          onClick={onManual}
-          disabled={isPending}
-          className={secondaryBtnClass}
-        >
-          Create habit manually
         </button>
         <button
           type="button"
@@ -300,7 +286,6 @@ export function OnboardingFlow() {
 
       {step === 3 && (
         <StepAllSet
-          onAiSuggestions={() => finishOnboarding("/habits?generate=true")}
           onManual={() => finishOnboarding("/habits/new")}
           onSkip={() => finishOnboarding("/today")}
           isPending={isPending}

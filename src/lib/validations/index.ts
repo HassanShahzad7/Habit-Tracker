@@ -114,12 +114,3 @@ export const feedbackSchema = z.object({
 
 export type FeedbackSchema = z.infer<typeof feedbackSchema>;
 
-// ─── AI habits generation request ────────────────────────────────────────────
-
-export const aiHabitsRequestSchema = z.object({
-  goals: z.string().min(10, "Please describe your goals").max(1000),
-  categories: z.array(z.string()).min(1, "Select at least one category"),
-  time_available: z.string().optional(), // e.g. "30 minutes per day"
-});
-
-export type AiHabitsRequestSchema = z.infer<typeof aiHabitsRequestSchema>;
