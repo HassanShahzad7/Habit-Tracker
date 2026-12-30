@@ -93,6 +93,29 @@ export async function signUp(
 }
 
 /**
+ * Initiates Google OAuth sign-in.
+ * Returns the redirect URL for the client to follow.
+ */
+export async function signInWithGoogle(): Promise<ActionResult<{ url: string }>> {
+  const supabase = await createSupabaseServerClient();
+
+  const origin = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: `${origin}/callback`,
+      queryParams: { access_type: "offline", prompt: "consent" },
+    },
+  });
+
+  if (error || !data.url) {
+    return { success: false, error: "Could not start Google sign-in. Please try again." };
+  }
+
+  return { success: true, data: { url: data.url } };
+}
+
+/**
  * Signs the current user out and redirects to the home page.
  */
 export async function signOut(): Promise<ActionResult<void>> {

@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { signIn } from "@/actions/auth";
+import { GoogleButton } from "@/components/auth/google-button";
 import type { ActionResult } from "@/types";
 
 const initialState: ActionResult<void> = { success: false, error: "" };
@@ -75,6 +76,18 @@ export function LoginForm() {
           )}
         </button>
       </form>
+
+      {/* Divider */}
+      <div className="relative my-4">
+        <div className="absolute inset-0 flex items-center">
+          <div className="w-full border-t border-border" />
+        </div>
+        <div className="relative flex justify-center text-xs text-muted-foreground">
+          <span className="bg-card px-2">or</span>
+        </div>
+      </div>
+
+      <GoogleButton />
 
       <p className="mt-4 text-center text-sm text-muted-foreground">
         Don&apos;t have an account?{" "}
