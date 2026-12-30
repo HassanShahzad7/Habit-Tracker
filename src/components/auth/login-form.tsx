@@ -1,0 +1,87 @@
+"use client";
+
+import { useActionState } from "react";
+import Link from "next/link";
+import { Loader2 } from "lucide-react";
+import { signIn } from "@/actions/auth";
+import type { ActionResult } from "@/types";
+
+const initialState: ActionResult<void> = { success: false, error: "" };
+
+const inputClass =
+  "flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-sm " +
+  "placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 " +
+  "focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50";
+
+export function LoginForm() {
+  const [state, formAction, isPending] = useActionState(signIn, initialState);
+
+  return (
+    <div className="rounded-2xl border border-border bg-card p-6">
+      <form action={formAction} className="space-y-4">
+        {/* Email */}
+        <div>
+          <label
+            htmlFor="email"
+            className="block text-sm font-medium text-foreground mb-1"
+          >
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            placeholder="you@example.com"
+            className={inputClass}
+          />
+        </div>
+
+        {/* Password */}
+        <div>
+          <label
+            htmlFor="password"
+            className="block text-sm font-medium text-foreground mb-1"
+          >
+            Password
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+            placeholder="••••••••"
+            className={inputClass}
+          />
+        </div>
+
+        {/* Error message */}
+        {state.success === false && state.error && (
+          <p className="text-sm text-destructive mt-1">{state.error}</p>
+        )}
+
+        {/* Submit */}
+        <button
+          type="submit"
+          disabled={isPending}
+          className="bg-primary text-primary-foreground hover:opacity-90 rounded-xl h-11 w-full font-medium inline-flex items-center justify-center transition-opacity disabled:opacity-70 disabled:cursor-not-allowed"
+        >
+          {isPending ? (
+            <Loader2 className="animate-spin size-4" aria-hidden="true" />
+          ) : (
+            "Sign in"
+          )}
+        </button>
+      </form>
+
+      <p className="mt-4 text-center text-sm text-muted-foreground">
+        Don&apos;t have an account?{" "}
+        <Link href="/register" className="text-primary font-medium hover:underline">
+          Sign up
+        </Link>
+      </p>
+    </div>
+  );
+}
