@@ -4,11 +4,12 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTheme } from "next-themes";
-import { Loader2, Sun, Moon, Monitor } from "lucide-react";
+import { Loader2, Sun, Moon, Monitor, LogOut } from "lucide-react";
 import { AlertDialog } from "@base-ui/react/alert-dialog";
 import { profileUpdateSchema } from "@/lib/validations";
 import type { ProfileUpdateSchema } from "@/lib/validations";
 import { updateProfile, deleteAccount } from "@/actions/profile";
+import { signOut } from "@/actions/auth";
 import { cn } from "@/lib/utils";
 import type { Profile } from "@/types";
 
@@ -248,6 +249,23 @@ export function ProfileForm({ initialValues }: ProfileFormProps) {
         </button>
       </form>
 
+      {/* ── Sign out ── */}
+      <div className="mt-6 pt-6 border-t border-border">
+        <form action={async () => { await signOut(); }}>
+          <button
+            type="submit"
+            className={cn(
+              "inline-flex h-9 items-center gap-2 justify-center rounded-lg px-4",
+              "border border-border text-sm font-medium text-foreground",
+              "hover:bg-muted transition-colors",
+            )}
+          >
+            <LogOut size={16} aria-hidden="true" />
+            Sign out
+          </button>
+        </form>
+      </div>
+
       {/* ── Danger zone ── */}
       <div className="mt-10 pt-6 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-1">
@@ -272,6 +290,7 @@ export function ProfileForm({ initialValues }: ProfileFormProps) {
 
       {/* ── Delete account confirmation dialog ── */}
       <AlertDialog.Root open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+        <AlertDialog.Portal>
         <AlertDialog.Backdrop
           className={cn(
             "fixed inset-0 z-40 bg-black/50",
@@ -336,6 +355,7 @@ export function ProfileForm({ initialValues }: ProfileFormProps) {
             </button>
           </div>
         </AlertDialog.Popup>
+        </AlertDialog.Portal>
       </AlertDialog.Root>
     </>
   );

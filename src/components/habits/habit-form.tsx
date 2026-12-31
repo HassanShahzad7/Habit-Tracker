@@ -66,7 +66,11 @@ const ICON_OPTIONS = [
 
 function getTodayISO(): string {
   const now = new Date();
-  return now.toISOString().split("T")[0];
+  // Use local date methods — toISOString() returns UTC which can be a different day
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
 }
 
 // ─── Default values ───────────────────────────────────────────────────────────
@@ -301,10 +305,21 @@ export function HabitForm({ mode, initialValues, habitId }: HabitFormProps) {
             <div className="space-y-1.5">
               <label
                 htmlFor="habit-target"
-                className="block text-sm font-medium text-foreground"
+                className="flex items-center gap-1.5 text-sm font-medium text-foreground"
               >
                 Target {trackingType === "duration" ? "(minutes)" : "value"}{" "}
                 <span className="text-destructive">*</span>
+                <span
+                  title={
+                    trackingType === "duration"
+                      ? "How many minutes you want to track per day (e.g., 30 for 30 minutes of exercise)"
+                      : "How many times or how much you want to do each day (e.g., 10 for 10 reps)"
+                  }
+                  className="inline-flex items-center justify-center w-[14px] h-[14px] rounded-full border border-muted-foreground/50 text-muted-foreground cursor-help text-[10px] font-normal leading-none shrink-0"
+                  aria-label="Info: target value"
+                >
+                  ?
+                </span>
               </label>
               <input
                 id="habit-target"
@@ -326,9 +341,16 @@ export function HabitForm({ mode, initialValues, habitId }: HabitFormProps) {
             <div className="space-y-1.5">
               <label
                 htmlFor="habit-unit"
-                className="block text-sm font-medium text-foreground"
+                className="flex items-center gap-1.5 text-sm font-medium text-foreground"
               >
                 Unit <span className="text-destructive">*</span>
+                <span
+                  title='The label for what you are counting (e.g., "reps", "pages", "km", "glasses"). Shown next to your progress.'
+                  className="inline-flex items-center justify-center w-[14px] h-[14px] rounded-full border border-muted-foreground/50 text-muted-foreground cursor-help text-[10px] font-normal leading-none shrink-0"
+                  aria-label="Info: unit"
+                >
+                  ?
+                </span>
               </label>
               <input
                 id="habit-unit"
@@ -387,7 +409,7 @@ export function HabitForm({ mode, initialValues, habitId }: HabitFormProps) {
                       }
                     }}
                     className={cn(
-                      "px-4 h-9 rounded-full text-sm font-medium border transition-colors",
+                      "inline-flex items-center px-4 h-9 rounded-full text-sm font-medium border transition-colors",
                       isSelected
                         ? "bg-primary text-primary-foreground border-primary"
                         : "bg-background text-foreground border-border hover:border-primary/50",

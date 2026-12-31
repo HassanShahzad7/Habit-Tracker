@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, List, Target, BarChart2, User, CheckCircle } from "lucide-react";
+import { Home, List, Target, BarChart2, User, CheckCircle, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { signOut } from "@/actions/auth";
 
 const NAV_ITEMS = [
   { href: "/today",    label: "Today",    Icon: Home },
@@ -76,8 +77,8 @@ export function SidebarNav({ displayName }: SidebarNavProps) {
         })}
       </nav>
 
-      {/* User info at bottom */}
-      <div className="px-4 py-4 border-t border-sidebar-border">
+      {/* User info + sign out at bottom */}
+      <div className="px-4 py-4 border-t border-sidebar-border space-y-1">
         <Link
           href="/profile"
           className="flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-sidebar-accent/60 transition-colors"
@@ -91,6 +92,19 @@ export function SidebarNav({ displayName }: SidebarNavProps) {
             {displayName || "My Account"}
           </span>
         </Link>
+        <form action={async () => { await signOut(); }}>
+          <button
+            type="submit"
+            className={cn(
+              "flex w-full items-center gap-3 px-2 py-2 rounded-xl",
+              "text-sm font-medium text-sidebar-foreground",
+              "hover:bg-sidebar-accent/60 hover:text-destructive transition-colors",
+            )}
+          >
+            <LogOut size={18} aria-hidden="true" />
+            Sign out
+          </button>
+        </form>
       </div>
     </aside>
   );

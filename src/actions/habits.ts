@@ -2,6 +2,7 @@
 
 import { createSupabaseServerClient, getAuthUser } from "@/lib/supabase/server";
 import { habitFormSchema } from "@/lib/validations";
+import { todayInTimezone } from "@/lib/domain/dates";
 import type { HabitFormValues, ActionResult } from "@/types";
 
 export async function createHabit(
@@ -128,20 +129,27 @@ export async function updateHabit(
       .is("effective_until", null)
       .single();
 
+    // Get local today using the user's timezone (avoids UTC-date mismatch)
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("timezone")
+      .eq("id", user.id)
+      .single();
+    const timezone = profile?.timezone ?? "UTC";
+    const today = todayInTimezone(timezone);
+
     if (currentVersion) {
       const scheduleChanged =
         currentVersion.frequency_type !== parsed.frequency_type;
 
       if (scheduleChanged) {
-        const today = new Date().toISOString().split("T")[0];
-
         // Close the current version
         await supabase
           .from("habit_schedule_versions")
           .update({ effective_until: today })
           .eq("id", currentVersion.id);
 
-        // Insert new version
+        // Insert new version starting today
         const { error: newVersionError } = await supabase
           .from("habit_schedule_versions")
           .insert({
@@ -158,12 +166,14 @@ export async function updateHabit(
           return { success: false, error: newVersionError.message };
         }
       } else {
-        // Same frequency type, just update days/times
+        // Same frequency type — update days/times and sync effective_from with
+        // start_date so that habits created with the wrong UTC date get corrected.
         await supabase
           .from("habit_schedule_versions")
           .update({
             specific_days: parsed.specific_days,
             times_per_week: parsed.times_per_week ?? null,
+            effective_from: parsed.start_date,
           })
           .eq("id", currentVersion.id);
       }

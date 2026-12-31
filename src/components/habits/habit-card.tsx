@@ -20,8 +20,16 @@ interface HabitIconProps {
 
 function HabitIcon({ name, color, size = 22 }: HabitIconProps) {
   const icon = (LucideIcons as Record<string, unknown>)[name];
-  const Comp = typeof icon === "function" ? (icon as LucideIcon) : Circle;
-  return <Comp size={size} style={{ color }} aria-hidden="true" />;
+  if (typeof icon === "function") {
+    const Comp = icon as LucideIcon;
+    return <Comp size={size} style={{ color }} aria-hidden="true" />;
+  }
+  // Emoji or unknown string — render as text
+  return (
+    <span style={{ fontSize: size * 0.9, lineHeight: 1 }} aria-hidden="true">
+      {name}
+    </span>
+  );
 }
 
 // ─── Completion helper ────────────────────────────────────────────────────────

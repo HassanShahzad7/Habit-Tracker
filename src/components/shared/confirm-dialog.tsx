@@ -22,6 +22,7 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
+      <AlertDialog.Portal>
       <AlertDialog.Backdrop
         className={cn(
           "fixed inset-0 z-40 bg-black/50",
@@ -66,6 +67,7 @@ export function ConfirmDialog({
           </AlertDialog.Close>
         </div>
       </AlertDialog.Popup>
+      </AlertDialog.Portal>
     </AlertDialog.Root>
   );
 }

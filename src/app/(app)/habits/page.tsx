@@ -85,8 +85,8 @@ export default async function HabitsPage({ searchParams }: PageProps) {
         <Link
           href="/habits/new"
           className={cn(
-            "inline-flex items-center gap-1.5 h-9 px-4 rounded-lg",
-            "bg-primary text-primary-foreground text-sm font-medium",
+            "inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-lg",
+            "bg-primary text-primary-foreground text-sm font-medium leading-none",
             "hover:bg-primary/80 transition-colors",
           )}
         >
@@ -101,7 +101,7 @@ export default async function HabitsPage({ searchParams }: PageProps) {
           <Link
             href="/habits"
             className={cn(
-              "shrink-0 h-8 px-3 rounded-full text-sm font-medium border transition-colors",
+              "inline-flex items-center shrink-0 h-8 px-3 rounded-full text-sm font-medium border transition-colors",
               !categoryFilter
                 ? "bg-primary text-primary-foreground border-primary"
                 : "bg-background text-foreground border-border hover:border-primary/50",
@@ -117,7 +117,7 @@ export default async function HabitsPage({ searchParams }: PageProps) {
                 key={cat}
                 href={isActive ? "/habits" : `/habits?category=${cat}`}
                 className={cn(
-                  "shrink-0 h-8 px-3 rounded-full text-sm font-medium border transition-colors",
+                  "inline-flex items-center shrink-0 h-8 px-3 rounded-full text-sm font-medium border transition-colors",
                   isActive
                     ? "bg-primary text-primary-foreground border-primary"
                     : "bg-background text-foreground border-border hover:border-primary/50",

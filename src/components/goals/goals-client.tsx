@@ -40,7 +40,7 @@ export function GoalsClient({ activeGoals, completedGoals }: GoalsClientProps) {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/80 transition-colors"
+          className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl bg-primary text-primary-foreground text-sm font-medium leading-none hover:bg-primary/80 transition-colors"
         >
           <Plus size={16} />
           Add goal
