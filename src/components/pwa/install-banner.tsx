@@ -25,7 +25,7 @@ export function InstallBanner() {
         </svg>
       </div>
       <div className="flex-1 min-w-0">
-        <p className="font-medium text-sm">Install Habit Tracker</p>
+        <p className="font-medium text-sm">Install Fix Your Habits</p>
         <p className="text-xs text-muted-foreground">Add to home screen for the best experience</p>
       </div>
       <button onClick={promptInstall} className="text-primary font-medium text-sm shrink-0">

@@ -40,7 +40,7 @@ export function SidebarNav({ displayName }: SidebarNavProps) {
             <CheckCircle size={18} className="text-primary-foreground" aria-hidden="true" />
           </div>
           <span className="font-semibold text-sidebar-foreground text-lg leading-none">
-            Habit Tracker
+            Fix Your Habits
           </span>
         </Link>
       </div>

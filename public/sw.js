@@ -1,5 +1,5 @@
-const CACHE_NAME = 'habit-tracker-v1'
-const STATIC_CACHE = 'habit-tracker-static-v1'
+const CACHE_NAME = 'fix-your-habits-v1'
+const STATIC_CACHE = 'fix-your-habits-static-v1'
 
 // Cache static assets on install
 const PRECACHE_URLS = [

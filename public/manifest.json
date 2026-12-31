@@ -1,6 +1,6 @@
 {
-  "name": "Habit Tracker",
-  "short_name": "Habits",
+  "name": "Fix Your Habits",
+  "short_name": "FYH",
   "description": "Build better habits. Become a better you.",
   "start_url": "/today",
   "display": "standalone",

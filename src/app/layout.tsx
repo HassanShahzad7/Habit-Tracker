@@ -6,8 +6,8 @@ import { Providers } from "@/components/providers";
 
 export const metadata: Metadata = {
   title: {
-    default: "Habit Tracker — Build better habits.",
-    template: "%s | Habit Tracker",
+    default: "Fix Your Habits — Build better habits.",
+    template: "%s | Fix Your Habits",
   },
   description:
     "A mobile-first habit tracker to help you build positive routines and become a better you.",
@@ -15,12 +15,12 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Habit Tracker",
+    title: "Fix Your Habits",
   },
   formatDetection: { telephone: false },
   openGraph: {
     type: "website",
-    title: "Habit Tracker",
+    title: "Fix Your Habits",
     description: "Build better habits. Become a better you.",
   },
 };

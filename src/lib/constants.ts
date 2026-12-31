@@ -1,6 +1,6 @@
 /** Shared application constants */
 
-export const APP_NAME = "Habit Tracker";
+export const APP_NAME = "Fix Your Habits";
 export const APP_TAGLINE = "Build better habits. Become a better you.";
 
 /** Per-user limit for AI habit generation requests per day */
